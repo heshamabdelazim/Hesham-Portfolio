@@ -27,10 +27,10 @@ export const data: academicStructure[] = [
         title: "Programms",
         desc: "Matlab - MS office",
       },
-      {
-        title: "GPA",
-        desc: "2.57 - Good degree. ",
-      },
+      // {
+      //   title: "GPA",
+      //   desc: "2.57 - Good degree. ",
+      // },
     ],
     images: [
       {

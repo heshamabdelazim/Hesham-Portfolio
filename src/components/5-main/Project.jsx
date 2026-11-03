@@ -4,17 +4,18 @@ import Loading from "../99-Loading/Loading";
 
 function Project({ project }) {
   let [isMouseOn, setIsMouseOn] = useState(false);
+  const [isVideoFailed, setIsVideoFailed]=useState(false);
 
   function showAssets() {
-    if (isMouseOn && project.video)
+    if (isMouseOn && project.video && !isVideoFailed){
       return (
-        <video src={project.video} controls>
-          <source src={project.video} type="video/mp4" />
+        <video src={project.video} controls onError={()=> setIsVideoFailed(true)} autoPlay muted loop>
+          <source src={project.video} type="video/mp4"  />
         </video>
-      );
-    if ((isMouseOn && !project.video) || !isMouseOn)
+      );}else{
+    // if ((isMouseOn && !project.video) || !isMouseOn)
       return <img src={project.photo} alt={`${project.head}`} loading="lazy" />;
-    return;
+    }
   }
 
   return (
