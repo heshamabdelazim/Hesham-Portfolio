@@ -12,7 +12,7 @@ const Input = ({id, type, required=true}) => {
 
   if(type ==="textarea"){
     return(
-      <div id={id}>
+      <div id={"input "+id}>
             <label htmlFor={id} className={isFocused? "pressed" : ""}>Your message?</label>
             <textarea
               name="message"
@@ -29,8 +29,8 @@ const Input = ({id, type, required=true}) => {
   }
 
   return (
-    <div id={id}>
-      <label htmlFor={id} className={isFocused? "pressed" : ""}>
+    <div id={"input "+id}>
+      <label htmlFor={id} className={isFocused? "pressed" : ""} >
         {id.toUpperCase()} {!required&& "(optional)"}
       </label>
           <input

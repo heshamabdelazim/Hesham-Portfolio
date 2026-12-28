@@ -85,13 +85,14 @@ const fragment = /* glsl */ `
   }
 `;
 
+
 const Particles = ({
   particleCount = 100,
   particleSpread = 10,
-  speed = 0.1,
-  particleColors,
+  speed = 0.3,
+  particleColors=["#7c7c7c", "#676774"],
   moveParticlesOnHover = false,
-  particleHoverFactor = 1,
+  particleHoverFactor = 2,
   alphaParticles = false,
   particleBaseSize = 100,
   sizeRandomness = 1,
@@ -104,8 +105,12 @@ const Particles = ({
   const mouseRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
+
     const container = containerRef.current;
     if (!container) return;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const renderer = new Renderer({
       dpr: pixelRatio,
@@ -136,7 +141,7 @@ const Particles = ({
     };
 
     if (moveParticlesOnHover) {
-      container.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mousemove", handleMouseMove);
     }
 
     const count = particleCount;
@@ -193,7 +198,9 @@ const Particles = ({
     let elapsed = 0;
 
     const update = (t) => {
-      animationFrameId = requestAnimationFrame(update);
+      if (!reducedMotion) {
+        animationFrameId = requestAnimationFrame(update);
+      }
       const delta = t - lastTime;
       lastTime = t;
       elapsed += delta * speed;
@@ -222,7 +229,7 @@ const Particles = ({
     return () => {
       window.removeEventListener("resize", resize);
       if (moveParticlesOnHover) {
-        container.removeEventListener("mousemove", handleMouseMove);
+        window.removeEventListener("mousemove", handleMouseMove);
       }
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {

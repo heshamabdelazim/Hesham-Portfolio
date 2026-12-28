@@ -16,10 +16,10 @@ footer p {
     /* text-transform: capitalize; */
 }
 footer .special-orange{
-    color: orange;
+    color: var(--orange);
     text-transform: uppercase;
     /* font-size: 18px; */
-    text-shadow: 0px 0px 2px orange, 0px 0px 3px orange;
+    text-shadow: 0px 0px 2px var(--orange), 0px 0px 3px var(--orange);
     letter-spacing: 3px;
 }
 footer span{

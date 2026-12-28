@@ -7,7 +7,7 @@ C. Pop up menu
 */
 
 header{
-    padding: 1rem 3rem;
+    padding: 0.65rem 2rem;
     justify-content: space-between;
     position: fixed;
     z-index: 3;
@@ -29,8 +29,8 @@ header .container.d-flex{
 
 /* header-nav */
 header nav{
-    background-color:var(--header);
-    padding: 0.77rem 1.6rem;
+    background-color:var(--primary);
+    padding: 0.55rem 1.2rem;
     /* backdrop-filter: blur(5px); */
     border-radius: 50px;
     box-shadow: 4px 2px 10px 0px var(--blue) inset, -4px -2px 5px 0px var(--orange) inset;
@@ -41,7 +41,7 @@ header nav.popup-nav{
 }
 header nav ul li a{
     opacity: 0.9;
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     font-weight: bold;
 }
 header nav:not(.popup-nav) ul li a{
@@ -53,12 +53,16 @@ header nav.popup-nav ul li a{
 header nav ul li a:hover{
     color: var(--blue);
     opacity: 1;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
 }
 
 /*menu icon*/
 header .menu{
     visibility: hidden;
+}
+header .icon-btn{
+    font-size: 17px;
+    scale: 1.1;
 }
 @media (max-width:992px){
     header .menu{
@@ -72,7 +76,7 @@ header nav.hide+div{
     gap: 1.5rem;
 }
 header .download button{
-    padding: 1rem;
+    padding: 0.65rem;
     background-color: var(--blue);
     border-radius: 6px;
     font-weight: 600;
@@ -85,7 +89,7 @@ header .download button{
     cursor: pointer;
 }
 header button{
-    font-size: 1.2rem;
+    font-size: 1rem;
 }
 header .download button:hover{
     opacity: 1;
@@ -101,7 +105,7 @@ header .download button:active{
         gap: 0.7rem;
     }
     header .download button{
-        padding: 0.7rem;
+        padding: 0.55rem;
     }
 }
 /*Pop up nav*/
